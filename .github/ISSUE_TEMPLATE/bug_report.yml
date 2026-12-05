@@ -1,0 +1,38 @@
+name: Bug Report
+description: Report a reproducible defect in Columbus controller, approval gate, or provider driver
+title: "fix: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Clear summary of the defect.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to Reproduce
+      description: Exact CLI command, action payload (stage/estimate/exec/reap), or unit test reproducer.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs Actual Behavior
+      description: What you expected to happen and what actually happened.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python version, and driver (fake or runpod).
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized Logs
+      description: Paste relevant output with any API keys, pod IDs, or private hostnames redacted.

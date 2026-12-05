@@ -1,0 +1,40 @@
+name: Benchmark Receipt
+description: Share a reproducible cloud GPU provision, execution, and teardown timing receipt
+title: "bench: "
+labels: ["benchmark"]
+body:
+  - type: input
+    id: provider
+    attributes:
+      label: Provider & GPU Tier
+      description: Provider driver, GPU type, and execution mode (Pod or Serverless).
+      placeholder: "RunPod Pod, RTX 4090 24 GB"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Host Environment
+      description: Controller OS and Python version.
+      placeholder: "Ubuntu 24.04, Python 3.12"
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Sanitized Job Spec / Command
+      description: Action and workload parameters used for the run.
+    validations:
+      required: true
+  - type: textarea
+    id: metrics
+    attributes:
+      label: Measured Timings & Spend
+      description: Provisioning latency, job duration, teardown verification time, and ledger USD spent.
+    validations:
+      required: true
+  - type: textarea
+    id: receipt
+    attributes:
+      label: Sanitized Receipt JSON (Optional)
+      description: Paste sanitized job receipt with no credentials or private identifiers.
