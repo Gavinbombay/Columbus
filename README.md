@@ -8,9 +8,32 @@
 
 ![Columbus orbital cloud compute relay horizon](docs/assets/columbus-hero.png)
 
-**Columbus is an official approval-gated, budget-bounded on-demand cloud GPU adapter for [Diffuser](https://github.com/Gavinbombay/Diffuser).**
+**Columbus is an official zero-dependency, approval-gated cloud GPU adapter for [Diffuser](https://github.com/Gavinbombay/Diffuser) that enforces SHA-256 spec-bound human approval, atomic `0600` USD budget caps, ephemeral per-job `ed25519` SSH keys, and owned-ID-only teardown across RunPod Pods and Serverless.**
 
-[For AI agents](#for-ai-agents) · [Architecture](#architecture) · [Quickstart](#quickstart) · [Security notes](docs/SECURITY.md) · [Security audit](AUDIT.md)
+[3-Command Quickstart](#3-command-quickstart) · [For AI agents](#for-ai-agents) · [Architecture](#architecture) · [How it works](HOW-IT-WORKS.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Audit](AUDIT.md)
+
+## 3-Command Quickstart
+
+Verify Columbus offline with zero pip installs using `uv` (or plain `python3`):
+
+```sh
+# 1. Run all 32 deterministic offline unit tests (zero network calls)
+uv run --no-project python3 -B -m unittest discover -s tests -v
+
+# 2. Inspect live balance, owned pods, and remaining USD ledger budget (read-only)
+uv run --no-project python3 columbus_ctl.py status
+
+# 3. Stage a job via Diffuser /v1/fleet/jobs (no billable spend until owner approves)
+curl -s http://127.0.0.1:5820/v1/fleet/jobs   -H "Authorization: Bearer $DIFFUSER_TOKEN" -H "Content-Type: application/json"   -d '{"capability":"columbus.runpod.pod.exec/v1","input":{"action":"status"}}'
+```
+
+Thin Python check using the built-in offline `FakeRunPodDriver`:
+
+```python
+from columbus.drivers.fake import FakeRunPodDriver
+driver = FakeRunPodDriver()
+print("Balance USD:", driver.get_balance(), "Owned pods:", driver.list_owned("diffuser-columbus-"))
+```
 
 ## Features
 

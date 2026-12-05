@@ -1,0 +1,24 @@
+name: Feature Request
+description: Propose a new provider driver, guardrail, or CLI improvement
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: What cloud GPU workflow or safety guardrail is missing?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe the proposed API, driver interface, or CLI behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: security
+    attributes:
+      label: Spend & Custody Considerations
+      description: How does the proposal preserve human-gated spend and owned-only teardown?
